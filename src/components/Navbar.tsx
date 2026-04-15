@@ -11,12 +11,12 @@ export const Navbar: React.FC = () => {
     >
       <div className="flex items-center gap-2">
         <span className="font-serif text-2xl font-bold tracking-[2px] text-accent uppercase border-bottom-2 border-accent pb-1">
-          Heritage Grains
+          921 Basmati Rice
         </span>
       </div>
       
       <div className="hidden items-center gap-8 md:flex">
-        {['Heritage', 'Journey', 'Global', 'Emotion'].map((item) => (
+        {['Basmati', 'Journey', 'Global', 'Emotion'].map((item) => (
           <a
             key={item}
             href={`#${item.toLowerCase()}`}

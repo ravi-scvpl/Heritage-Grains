@@ -78,7 +78,7 @@ export default function App() {
           </div>
           
           <p className="text-[10px] text-cream/20 uppercase tracking-widest">
-            © 2024 921 Rice. All rights reserved.
+            © 2024 921 Basmati Rice. All rights reserved.
           </p>
         </div>
       </footer>
