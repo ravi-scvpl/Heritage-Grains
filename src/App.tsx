@@ -5,7 +5,7 @@ import { Section } from './components/Section';
 import { Navbar } from './components/Navbar';
 
 // Cinematic background video (Uploaded asset)
-const VIDEO_URL = "/output_web_final.mp4";
+const VIDEO_URL = "/assets/output_web_final.mp4";
 const FALLBACK_VIDEO_URL = "https://assets.mixkit.co/videos/preview/mixkit-sun-shining-over-a-rice-field-4265-large.mp4";
 
 export default function App() {
@@ -29,7 +29,7 @@ export default function App() {
   return (
     <main className="relative min-h-screen w-full bg-primary font-sans selection:bg-accent selection:text-primary">
       <Navbar />
-      
+
       {isMobile ? (
         <div className="relative">
           <div className="fixed inset-0 z-0">
@@ -67,13 +67,13 @@ export default function App() {
             </div>
             <span className="text-[10px] uppercase tracking-[2px] text-cream/40">Scroll to Explore</span>
           </div>
-          
+
           <div className="flex gap-12 text-[10px] font-semibold uppercase tracking-widest text-cream/40">
             <a href="#" className="hover:text-accent transition-colors">Heritage</a>
             <a href="#" className="hover:text-accent transition-colors">Process</a>
             <a href="#" className="hover:text-accent transition-colors">Global</a>
           </div>
-          
+
           <p className="text-[10px] text-cream/20 uppercase tracking-widest">
             © 2024 Heritage Grains. All rights reserved.
           </p>
@@ -138,7 +138,7 @@ function RevealSection() {
         <p className="mb-12 max-w-md text-lg text-cream/60 leading-relaxed">
           From the fertile plains of India to the sophisticated kitchens of the world.
         </p>
-        
+
         <div className="flex gap-12 mt-12">
           <div className="text-left">
             <h3 className="font-serif text-4xl text-accent mb-1">120+</h3>
