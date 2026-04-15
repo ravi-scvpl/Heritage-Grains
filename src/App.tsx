@@ -5,7 +5,7 @@ import { Section } from './components/Section';
 import { Navbar } from './components/Navbar';
 
 // Cinematic background video (Uploaded asset)
-const VIDEO_URL = "../public/assets/output_web_final.mp4";
+const VIDEO_URL = "/assets/output_web_final.mp4";
 const FALLBACK_VIDEO_URL = "https://assets.mixkit.co/videos/preview/mixkit-sun-shining-over-a-rice-field-4265-large.mp4";
 
 export default function App() {
