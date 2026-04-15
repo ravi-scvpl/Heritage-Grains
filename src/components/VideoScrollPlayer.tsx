@@ -1,5 +1,17 @@
-import React, { useEffect, useRef, useState, useCallback } from 'react';
-import { useScroll } from 'motion/react';
+import React, { useEffect, useRef, useState, useCallback, createContext, useContext } from 'react';
+import { useScroll, motion, AnimatePresence, MotionValue } from 'motion/react';
+
+interface ScrollContextType {
+  scrollYProgress: MotionValue<number>;
+}
+
+const ScrollContext = createContext<ScrollContextType | null>(null);
+
+export const useScrollProgress = () => {
+  const context = useContext(ScrollContext);
+  if (!context) throw new Error("useScrollProgress must be used within a VideoScrollPlayer");
+  return context.scrollYProgress;
+};
 
 interface VideoScrollPlayerProps {
   videoUrl: string;
@@ -104,39 +116,48 @@ export const VideoScrollPlayer: React.FC<VideoScrollPlayerProps> = ({ videoUrl, 
   }, [videoUrl, drawFrame, onError]);
 
   return (
-    <div ref={containerRef} className="relative h-[800vh] w-full bg-black">
-      <div className="sticky top-0 h-screen w-full overflow-hidden">
-        <canvas
-          ref={canvasRef}
-          className="h-full w-full object-cover"
-        />
-        
-        {/* Vignette and Overlays */}
-        <div className="vignette" />
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/40 via-transparent to-primary/60 pointer-events-none" />
-        
-        {/* Content passed as children will be sticky with the video */}
-        <div className="absolute inset-0 z-20 pointer-events-none">
-          {children}
-        </div>
+    <ScrollContext.Provider value={{ scrollYProgress }}>
+      <div ref={containerRef} className="relative h-[800vh] w-full bg-black">
+        <div className="sticky top-0 h-screen w-full overflow-hidden">
+          <canvas
+            ref={canvasRef}
+            className="h-full w-full object-cover"
+          />
+          
+          {/* Vignette and Overlays */}
+          <div className="vignette" />
+          <div className="absolute inset-0 bg-gradient-to-b from-primary/40 via-transparent to-primary/60 pointer-events-none" />
+          
+          {/* Content passed as children will be sticky with the video */}
+          <div className="absolute inset-0 z-20 pointer-events-none">
+            {children}
+          </div>
 
-        {!isLoaded && !error && (
-          <div className="absolute inset-0 flex items-center justify-center bg-black z-50">
-            <div className="flex flex-col items-center gap-4">
-              <div className="h-12 w-12 border-4 border-accent border-t-transparent rounded-full animate-spin" />
-              <div className="text-accent font-serif text-2xl animate-pulse">
-                Synchronizing the Journey...
-              </div>
+          <AnimatePresence>
+            {!isLoaded && !error && (
+              <motion.div 
+                initial={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 1, ease: "easeInOut" }}
+                className="absolute inset-0 flex items-center justify-center bg-black z-10"
+              >
+                <div className="flex flex-col items-center gap-4">
+                  <div className="h-12 w-12 border-4 border-accent border-t-transparent rounded-full animate-spin" />
+                  <div className="text-accent font-serif text-2xl animate-pulse">
+                    Synchronizing the Journey...
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+          
+          {error && (
+            <div className="absolute inset-0 flex items-center justify-center bg-black text-red-500 z-50">
+              {error}
             </div>
-          </div>
-        )}
-        
-        {error && (
-          <div className="absolute inset-0 flex items-center justify-center bg-black text-red-500 z-50">
-            {error}
-          </div>
-        )}
+          )}
+        </div>
       </div>
-    </div>
+    </ScrollContext.Provider>
   );
 };

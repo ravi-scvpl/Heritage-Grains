@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { motion, useScroll, useTransform } from 'motion/react';
-import { VideoScrollPlayer } from './components/VideoScrollPlayer';
+import { motion, useTransform } from 'motion/react';
+import { VideoScrollPlayer, useScrollProgress } from './components/VideoScrollPlayer';
 import { Section } from './components/Section';
 import { Navbar } from './components/Navbar';
 
@@ -29,7 +29,7 @@ export default function App() {
   return (
     <main className="relative min-h-screen w-full bg-primary font-sans selection:bg-accent selection:text-primary">
       <Navbar />
-
+      
       {isMobile ? (
         <div className="relative">
           <div className="fixed inset-0 z-0">
@@ -67,13 +67,13 @@ export default function App() {
             </div>
             <span className="text-[10px] uppercase tracking-[2px] text-cream/40">Scroll to Explore</span>
           </div>
-
+          
           <div className="flex gap-12 text-[10px] font-semibold uppercase tracking-widest text-cream/40">
             <a href="#" className="hover:text-accent transition-colors">Heritage</a>
             <a href="#" className="hover:text-accent transition-colors">Process</a>
             <a href="#" className="hover:text-accent transition-colors">Global</a>
           </div>
-
+          
           <p className="text-[10px] text-cream/20 uppercase tracking-widest">
             © 2024 Heritage Grains. All rights reserved.
           </p>
@@ -84,43 +84,67 @@ export default function App() {
 }
 
 function ScrollSyncedContent() {
-  const { scrollYProgress } = useScroll();
+  const scrollYProgress = useScrollProgress();
 
   // Define opacity and y transforms for each section based on scroll progress
-  const opacity1 = useTransform(scrollYProgress, [0, 0.1, 0.15, 0.2], [0, 1, 1, 0]);
-  const y1 = useTransform(scrollYProgress, [0, 0.1, 0.15, 0.2], [40, 0, 0, -40]);
+  // We use slightly non-overlapping ranges to ensure no text overlaps
+  const opacity1 = useTransform(scrollYProgress, [0, 0.1, 0.15], [1, 1, 0]);
+  const y1 = useTransform(scrollYProgress, [0, 0.1, 0.15], [0, 0, -40]);
+  const z1 = useTransform(scrollYProgress, [0, 0.15, 0.16], [10, 10, 0]);
 
-  const opacity2 = useTransform(scrollYProgress, [0.2, 0.3, 0.35, 0.4], [0, 1, 1, 0]);
-  const y2 = useTransform(scrollYProgress, [0.2, 0.3, 0.35, 0.4], [40, 0, 0, -40]);
+  const opacity2 = useTransform(scrollYProgress, [0.18, 0.25, 0.35, 0.4], [0, 1, 1, 0]);
+  const y2 = useTransform(scrollYProgress, [0.18, 0.25, 0.35, 0.4], [40, 0, 0, -40]);
+  const z2 = useTransform(scrollYProgress, [0.18, 0.4, 0.41], [0, 10, 0]);
 
-  const opacity3 = useTransform(scrollYProgress, [0.4, 0.5, 0.55, 0.6], [0, 1, 1, 0]);
-  const y3 = useTransform(scrollYProgress, [0.4, 0.5, 0.55, 0.6], [40, 0, 0, -40]);
+  const opacity3 = useTransform(scrollYProgress, [0.43, 0.5, 0.6, 0.65], [0, 1, 1, 0]);
+  const y3 = useTransform(scrollYProgress, [0.43, 0.5, 0.6, 0.65], [40, 0, 0, -40]);
+  const z3 = useTransform(scrollYProgress, [0.43, 0.65, 0.66], [0, 10, 0]);
 
-  const opacity4 = useTransform(scrollYProgress, [0.6, 0.7, 0.75, 0.8], [0, 1, 1, 0]);
-  const y4 = useTransform(scrollYProgress, [0.6, 0.7, 0.75, 0.8], [40, 0, 0, -40]);
+  const opacity4 = useTransform(scrollYProgress, [0.68, 0.75, 0.85, 0.9], [0, 1, 1, 0]);
+  const y4 = useTransform(scrollYProgress, [0.68, 0.75, 0.85, 0.9], [40, 0, 0, -40]);
+  const z4 = useTransform(scrollYProgress, [0.68, 0.9, 0.91], [0, 10, 0]);
 
-  const opacity5 = useTransform(scrollYProgress, [0.8, 0.9, 1], [0, 1, 1]);
-  const y5 = useTransform(scrollYProgress, [0.8, 0.9, 1], [40, 0, 0]);
+  const opacity5 = useTransform(scrollYProgress, [0.93, 0.98, 1], [0, 1, 1]);
+  const y5 = useTransform(scrollYProgress, [0.93, 0.98, 1], [40, 0, 0]);
+  const z5 = useTransform(scrollYProgress, [0.93, 1], [0, 10]);
 
   return (
     <div className="h-full w-full">
-      <motion.div style={{ opacity: opacity1, y: y1 }} className="absolute inset-0 flex items-center justify-center">
-        <Section index={0} title="Born in India" subtitle="Rooted in tradition, nurtured by the sun, and harvested with care." />
+      <motion.div style={{ opacity: opacity1, y: y1, zIndex: z1 }} className="absolute inset-0 flex items-center justify-center">
+        <div className="relative flex flex-col items-center">
+          <Section index={0} title="Born in India" subtitle="Rooted in tradition, nurtured by the sun, and harvested with care." />
+          
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1, duration: 1 }}
+            className="absolute bottom-[-100px] flex flex-col items-center gap-3"
+          >
+            <div className="relative h-10 w-6 rounded-full border-2 border-accent/30">
+              <motion.div 
+                animate={{ y: [4, 20, 4] }}
+                transition={{ repeat: Infinity, duration: 2 }}
+                className="absolute left-1/2 top-1 h-2 w-1 -translate-x-1/2 rounded-full bg-accent"
+              />
+            </div>
+            <span className="text-[10px] uppercase tracking-[3px] text-accent/60 font-medium">Scroll to Begin</span>
+          </motion.div>
+        </div>
       </motion.div>
 
-      <motion.div style={{ opacity: opacity2, y: y2 }} className="absolute inset-0 flex items-center justify-center">
+      <motion.div style={{ opacity: opacity2, y: y2, zIndex: z2 }} className="absolute inset-0 flex items-center justify-center">
         <Section index={1} title="Traveling the World" subtitle="Across cultures and cuisines, our grains have become a symbol of quality." />
       </motion.div>
 
-      <motion.div style={{ opacity: opacity3, y: y3 }} className="absolute inset-0 flex items-center justify-center">
+      <motion.div style={{ opacity: opacity3, y: y3, zIndex: z3 }} className="absolute inset-0 flex items-center justify-center">
         <Section index={2} title="One Rice. Many Worlds." subtitle="From the bustling streets of London to the serene landscapes of Kyoto." />
       </motion.div>
 
-      <motion.div style={{ opacity: opacity4, y: y4 }} className="absolute inset-0 flex items-center justify-center">
+      <motion.div style={{ opacity: opacity4, y: y4, zIndex: z4 }} className="absolute inset-0 flex items-center justify-center">
         <Section index={3} title="Recognized Everywhere" subtitle="A taste that transcends boundaries. Felt like home, no matter where you are." />
       </motion.div>
 
-      <motion.div style={{ opacity: opacity5, y: y5 }} className="absolute inset-0 flex items-center justify-center">
+      <motion.div style={{ opacity: opacity5, y: y5, zIndex: z5 }} className="absolute inset-0 flex items-center justify-center">
         <RevealSection />
       </motion.div>
     </div>
@@ -138,7 +162,7 @@ function RevealSection() {
         <p className="mb-12 max-w-md text-lg text-cream/60 leading-relaxed">
           From the fertile plains of India to the sophisticated kitchens of the world.
         </p>
-
+        
         <div className="flex gap-12 mt-12">
           <div className="text-left">
             <h3 className="font-serif text-4xl text-accent mb-1">120+</h3>
